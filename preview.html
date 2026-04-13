@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Boda - Confirmación de asistencia</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .hidden {
+      display: none;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px;
+      width: 100%;
+      background: #d63384;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #b02a6e;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>💍 Boda [Nombre & Nombre]</h1>
+  <p style="text-align:center;">
+    10 de octubre de 2026 – Ezcaray (La Rioja)<br>
+    ¡Confirma tu asistencia!
+  </p>
+
+  <form>
+
+    <!-- Nombre -->
+    <label>Nombre y apellidos *</label>
+    <input type="text" required>
+
+    <!-- Asistencia -->
+    <label>Confirmación de asistencia *</label>
+    <select required>
+      <option value="">Selecciona una opción</option>
+      <option>Sí, ¡no me lo pierdo! 🎉</option>
+      <option>No podré asistir 😢</option>
+    </select>
+
+    <!-- Acompañante -->
+    <label>¿Vendrás con acompañante? *</label>
+    <select id="acompanante" required onchange="toggleAcompanante()">
+      <option value="">Selecciona</option>
+      <option value="si">Sí</option>
+      <option value="no">No</option>
+    </select>
+
+    <div id="nombreAcompanante" class="hidden">
+      <label>Nombre del acompañante</label>
+      <input type="text">
+    </div>
+
+    <!-- Alergias -->
+    <label>¿Tienes alguna alergia o intolerancia? *</label>
+    <select id="alergias" required onchange="toggleAlergias()">
+      <option value="">Selecciona</option>
+      <option value="no">No</option>
+      <option value="si">Sí</option>
+    </select>
+
+    <div id="detalleAlergia" class="hidden">
+      <label>Indica tu alergia/intolerancia</label>
+      <textarea rows="3" placeholder="Ej: gluten, lactosa, frutos secos..."></textarea>
+    </div>
+
+    <!-- Comentarios -->
+    <label>Comentarios adicionales</label>
+    <textarea rows="3"></textarea>
+
+    <button type="submit">Enviar respuesta</button>
+
+  </form>
+</div>
+
+<script>
+  function toggleAcompanante() {
+    const value = document.getElementById("acompanante").value;
+    document.getElementById("nombreAcompanante").style.display = value === "si" ? "block" : "none";
+  }
+
+  function toggleAlergias() {
+    const value = document.getElementById("alergias").value;
+    document.getElementById("detalleAlergia").style.display = value === "si" ? "block" : "none";
+  }
+</script>
+
+</body>
+</html>
